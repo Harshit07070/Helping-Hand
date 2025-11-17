@@ -1,0 +1,20 @@
+{
+  "gridStories": [
+    {
+      "location": "Janvi - Rajasthan",
+      "quote": "Helping Hand gave me the chance to continue my education. Today, I'm pursuing my dreams."
+    },
+    {
+      "location": "Rahul - Bihar",
+      "quote": "After receiving free healthcare support, my family feels safe and supported. Thank you, Helping Hand."
+    },
+    {
+      "location": "Harshit - Delhi",
+      "quote": "The meals provided by Helping Hand helped me and my children survive difficult times."
+    }
+  ],
+  "featuredStory": {
+    "title": "Featured Story: From Struggle to Success",
+    "content": "Priya was on the verge of dropping out of school due to financial struggles. With support from Helping Hand, she not only continued her education but also became the first in her family to graduate high school. Today, she inspires other children in her community."
+  }
+}

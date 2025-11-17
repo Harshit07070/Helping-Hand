@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Hand - Donations</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        .delete-btn,
+        .edit-btn {
+            background: #d73a49;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+
+
+        .delete-btn:hover,
+        .edit-btn:hover {
+            background: #b92533;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <%- include('./Layout/navbar.ejs') %>
+
+        <!-- Donation Section -->
+        <section class="donation" id="donation">
+            <div class="container">
+                <h2 class="section-title">Every Contribution Matters</h2>
+                <p
+                    style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Your donation helps us bring smiles and support to those in need.
+                </p>
+
+                <div class="donation-grid">
+                    <div class="donation-card">
+                        <div class="donation-header">
+                            <h3>Education Support</h3>
+                        </div>
+                        <div class="donation-content">
+                            <p>Help provide books, fees and stationery for children.</p>
+                            <div class="donation-info">
+                                <span id="education-raised">₹70,000 raised</span>
+                                <span>of ₹100,000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="education-progress" style="width: 70%"></div>
+                            </div>
+                            <a href="donatenow" class="cta-button">Donate Now</a>
+                        </div>
+                    </div>
+
+                    <div class="donation-card">
+                        <div class="donation-header">
+                            <h3>Healthcare</h3>
+                        </div>
+                        <div class="donation-content">
+                            <p>Fund treatments and medicines for the needy.</p>
+                            <div class="donation-info">
+                                <span id="healthcare-raised">₹45,000 raised</span>
+                                <span>of ₹100,000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="healthcare-progress" style="width: 45%"></div>
+                            </div>
+                            <a href="donatenow" class="cta-button">Donate Now</a>
+                        </div>
+                    </div>
+
+                    <div class="donation-card">
+                        <div class="donation-header">
+                            <h3>Food & Nutrition</h3>
+                        </div>
+                        <div class="donation-content">
+                            <p>Ensure no one sleeps hungry in our community.</p>
+                            <div class="donation-info">
+                                <span id="food-raised">₹60,000 raised</span>
+                                <span>of ₹100,000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="food-progress" style="width: 60%"></div>
+                            </div>
+                            <a href="donatenow" class="cta-button">Donate Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="text-align: center; margin: 50px 0 20px;">Recent Donations</h3>
+                <table class="donation-table" id="recentDonationsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Purpose</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (!recentDonations || recentDonations.length===0) { %>
+                            <tr>
+                                <td colspan="5" style="text-align:center;">No donations yet. Be the first to donate!
+                                </td>
+                            </tr>
+                            <% } else { %>
+                                <% recentDonations.forEach(donation=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= donation.fullName %>
+                                        </td>
+                                        <td>
+                                            <%= donation.donationField %>
+                                        </td>
+                                        <td>₹<%= Number(donation.donationAmount).toLocaleString("en-IN") %>
+                                        </td>
+                                        <td>
+                                            <%= new Date(donation.createdAt).toLocaleDateString("en-IN", {
+                                                day: "2-digit" , month: "short" , year: "numeric" }) %>
+                                        </td>
+
+                                        <!-- DELETE BUTTON (GitHub style) -->
+                                        <td>
+                                            <form action="/donation/delete/<%= donation._id %>" method="POST"
+                                                style="display:inline;">
+                                                <button class="delete-btn" type="submit"><i
+                                                        class="ri-delete-bin-line"></i></button>
+                                            </form>
+
+                                            <form action="/donation/edit/<%= donation._id %>" method="GET"
+                                                style="display:inline;">
+                                                <button class="edit-btn" style="background: green" type="submit">
+                                                    <i class="ri-edit-line"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                        <% } %>
+                    </tbody>
+
+
+
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('./Layout/footer.ejs') %>
+
+            <!-- External JavaScript -->
+            <!-- <script src="donation.js"></script> -->
+            <!-- <script src="donation.json"></script> -->
+
+</body>
+
+</html>

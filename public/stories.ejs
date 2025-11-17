@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Hand - Stories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <%- include('./Layout/navbar.ejs') %>
+
+        <!-- Stories Section -->
+        <section class="stories" id="stories">
+            <div class="container">
+                <h2 class="section-title">Stories of Hope & Impact</h2>
+                <p
+                    style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Every donation brings a story of change. Read how Helping Hand has made a difference in people's
+                    lives.
+                </p>
+
+                <!-- Grid will be dynamically filled by JS -->
+                <div class="stories-grid">
+                    <% data.forEach((story, index)=> { %>
+                        <div class="story-card">
+                            <div class="story-content">
+                                <div class="story-location">
+                                    <%= story.name %> - <%= story.location %>
+                                </div>
+
+                                <p class="story-quote" data-text="<%= story.description %>">
+                                    <!-- "<%= story.description %>" -->
+                                </p>
+                            </div>
+                        </div>
+                        <% }) %>
+
+                </div>
+
+                <!-- Featured story will be dynamically filled by JS -->
+                <div class="featured-story">
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <p style="margin-bottom: 20px; font-size: 18px;">Your support writes the next story. Be part of the
+                        change.</p>
+                    <a href="donation.html" class="cta-button">Donate Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('./Layout/footer.ejs') %>
+
+            <!-- External JavaScript Files -->
+            <script src="stories.json"></script>
+            <script src="stories.js"></script>
+
+            <script>
+                function typeWriterEffect(element, text, speed = 30) {
+                    let i = 0;
+                    element.textContent = '';
+
+                    function type() {
+                        if (i < text.length) {
+                            element.textContent += text.charAt(i);
+                            i++;
+                            setTimeout(type, speed);
+                        }
+                    }
+                    type();
+                }
+
+                // Apply effect to all story quotes
+                document.querySelectorAll('.story-quote').forEach((quote) => {
+                    const text = quote.getAttribute('data-text');
+                    typeWriterEffect(quote, text, 40);
+                });
+
+            </script>
+
+</body>
+
+</html>

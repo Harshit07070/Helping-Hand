@@ -1,0 +1,40 @@
+{
+  "donationFields": [
+    {
+      "id": "education",
+      "name": "Education Support",
+      "description": "Support underprivileged children's education",
+      "icon": "📚"
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "description": "Provide medical care and health services",
+      "icon": "🏥"
+    },
+    {
+      "id": "food",
+      "name": "Food & Nutrition",
+      "description": "Ensure no one sleeps hungry",
+      "icon": "🍲"
+    }
+  ],
+  "suggestedAmounts": [
+    {
+      "amount": 500,
+      "description": "Provides school supplies for 2 children"
+    },
+    {
+      "amount": 1000,
+      "description": "Supports healthcare for a family for a month"
+    },
+    {
+      "amount": 2000,
+      "description": "Feeds 10 people for a week"
+    },
+    {
+      "amount": 5000,
+      "description": "Sponsors a child's education for a year"
+    }
+  ]
+}

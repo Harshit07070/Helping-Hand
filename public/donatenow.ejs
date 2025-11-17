@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now - Helping Hand</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <%- include('./Layout/navbar.ejs') %>
+
+        <!-- Donation Form Section -->
+        <section class="donation-form-section">
+            <div class="container">
+                <h2 class="section-title">Donation Form</h2>
+                <div class="form-container">
+                    <form id="donationForm" method="POST" action="/donation/add">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" class="form-control"
+                                placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" class="form-control"
+                                placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="Enter your email address" required>
+                        </div>
+                        <!-- 
+                    <div class="form-group">
+                        <label>Donation Amount</label>
+                        <div class="donation-amounts">
+                            <div class="amount-option">
+                                <button type="button" class="amount-btn" data-amount="500">₹500</button>
+                            </div>
+                            <div class="amount-option">
+                                <button type="button" class="amount-btn" data-amount="1000">₹1,000</button>
+                            </div>
+                            <div class="amount-option">
+                                <button type="button" class="amount-btn" data-amount="2000">₹2,000</button>
+                            </div>
+                            <div class="amount-option">
+                                <button type="button" class="amount-btn" data-amount="5000">₹5,000</button>
+                            </div>
+                        </div>
+                        <input type="number" id="customAmount" name="donationAmount" class="form-control" placeholder="Or enter custom amount" min="100">
+                    </div> -->
+
+                        <div class="form-group">
+                            <label>Donation Amount</label>
+
+                            <div class="donation-amounts">
+                                <div class="amount-option">
+                                    <button type="button" class="amount-btn" data-amount="500">₹500</button>
+                                </div>
+                                <div class="amount-option">
+                                    <button type="button" class="amount-btn" data-amount="1000">₹1,000</button>
+                                </div>
+                                <div class="amount-option">
+                                    <button type="button" class="amount-btn" data-amount="2000">₹2,000</button>
+                                </div>
+                                <div class="amount-option">
+                                    <button type="button" class="amount-btn" data-amount="5000">₹5,000</button>
+                                </div>
+                            </div>
+
+                            <!-- Hidden input that will actually be submitted -->
+                            <input type="hidden" id="donationAmount" name="donationAmount">
+
+                            <input type="number" id="customAmount" class="form-control"
+                                placeholder="Or enter custom amount" min="100">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Choose Donation Field</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="education" name="donationField" value="Education Support"
+                                        required>
+                                    <label for="education">Education Support</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="healthcare" name="donationField" value="Healthcare"
+                                        required>
+                                    <label for="healthcare">Healthcare</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="food" name="donationField" value="Food & Nutrition"
+                                        required>
+                                    <label for="food">Food & Nutrition</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="cta-button">Donate Now</button>
+                    </form>
+
+                    <div id="thankYouMessage" class="thank-you-message">
+                        <h2>Thank You for Your Contribution!</h2>
+                        <p>Your generous donation will make a real difference in someone's life.</p>
+                        <p>We've sent a confirmation email to <span id="userEmail"></span></p>
+                        <button class="cta-button" onclick="donationForm.resetForm()">Make Another Donation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('./Layout/footer.ejs') %>
+
+            <!-- External JavaScript -->
+            <script src="donatenow.js"></script>
+            <script>
+                const amountButtons = document.querySelectorAll(".amount-btn");
+                const customAmount = document.getElementById("customAmount");
+                const hiddenAmount = document.getElementById("donationAmount");
+
+                // When clicking preset amount buttons
+                amountButtons.forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const amount = btn.getAttribute("data-amount");
+                        hiddenAmount.value = amount;   
+                        customAmount.value = "";       
+                    });
+                });
+
+                // When typing custom amount
+                customAmount.addEventListener("input", () => {
+                    hiddenAmount.value = customAmount.value;
+                });
+            </script>
+
+</body>
+
+</html>

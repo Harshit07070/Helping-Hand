@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Hand - About Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <%- include('./Layout/navbar.ejs') %>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Helping Hand</h2>
+                        <p>Our mission is to bring hope, education and empowerment to communities in need.</p>
+                        <p>Helping Hand is dedicated to improving lives through education, healthcare and social
+                            support. We provide sustainable solutions and empower individuals to create a brighter
+                            future.</p>
+                        <h3>Our Vision</h3>
+                        <p>We envision a world where no one is left behind. Our vision is to create equal opportunities
+                            for all and build compassionate communities where everyone thrives.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="Helpingimage.jpg" alt="Helping Hand volunteers helping community" class="about-img">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission">
+            <div class="container">
+                <h2 class="section-title">Our Mission Areas</h2>
+                <div class="mission-grid">
+                    <div class="mission-item">
+                        <div class="mission-icon">📚</div>
+                        <h3>Education</h3>
+                        <p>We provide access to learning resources and opportunities.</p>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">🏥</div>
+                        <h3>Healthcare</h3>
+                        <p>Ensuring better health services for underprivileged communities.</p>
+                    </div>
+                    <div class="mission-item">
+                        <div class="mission-icon">💪</div>
+                        <h3>Empowerment</h3>
+                        <p>Helping individuals gain confidence and independence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('./Layout/footer.ejs') %>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helping Hand - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <%- include('./Layout/navbar.ejs') %>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>"Together We Can Make a Difference"</h1>
+                <p>Helping Hand is dedicated to supporting communities in need through education, healthcare and
+                    empowerment. Join us with building activities tomorrow.</p>
+
+                <a href="donatenow" class="cta-button">Donate Now</a>
+            </div>
+        </section>
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="students-count">500+</div>
+                        <div class="stat-label">Students Educated</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="st1">300+</div>
+                        <div class="stat-label">Families Supported</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="st2">1000+</div>
+                        <div class="stat-label">Meals Served</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="st3">200+</div>
+                        <div class="stat-label">Volunteers Joined</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('./Layout/footer.ejs') %>
+
+            <script src="script.js"></script>
+</body>
+
+</html>
